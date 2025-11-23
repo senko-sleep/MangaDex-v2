@@ -33,7 +33,7 @@ const Gallery = () => {
     }
   };
 
-  const goToPage = (page: number) => {
+  const goToPage = (page) => {
     if (gallery && page >= 1 && page <= gallery.pageCount) {
       setCurrentPage(page);
       window.scrollTo({ top: 0, behavior: 'smooth' });
