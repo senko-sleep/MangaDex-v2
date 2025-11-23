@@ -8,18 +8,8 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-interface Gallery {
-  id: string;
-  title: string;
-  type: string;
-  thumbnail: string;
-  pageCount: number;
-  tags?: string[];
-  artists?: string[];
-}
-
-const Home: React.FC = () => {
-  const [trending, setTrending] = useState<Gallery[]>([]);
+const Home = () => {
+  const [trending, setTrending] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
