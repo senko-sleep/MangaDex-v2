@@ -21,10 +21,10 @@ const Gallery = () => {
     }
   }, [id]);
 
-  const fetchGallery = async (galleryId: string) => {
+  const fetchGallery = async (galleryId) => {
     try {
       setLoading(true);
-      const response = await axios.get<GalleryData>(`${API}/gallery/${galleryId}`);
+      const response = await axios.get(`${API}/gallery/${galleryId}`);
       setGallery(response.data);
     } catch (error) {
       console.error('Failed to fetch gallery:', error);
