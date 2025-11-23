@@ -19,14 +19,14 @@ app.get('/api', (req, res) => {
 });
 
 // Search galleries
-app.get('/api/search', async (ctx) => {
+app.get('/api/search', async (req, res) => {
   try {
-    const query = ctx.query.q || '';
-    const page = parseInt(ctx.query.page) || 1;
-    const limit = parseInt(ctx.query.limit) || 25;
+    const query = req.query.q || '';
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 25;
 
     if (!query) {
-      ctx.json({ galleries: [], total: 0, page, limit });
+      res.json({ galleries: [], total: 0, page, limit });
       return;
     }
 
@@ -49,7 +49,7 @@ app.get('/api/search', async (ctx) => {
       pageCount: item.files?.length || 0
     }));
 
-    ctx.json({
+    res.json({
       galleries,
       total: results.length,
       page,
@@ -58,8 +58,7 @@ app.get('/api/search', async (ctx) => {
     });
   } catch (error) {
     console.error('Search error:', error);
-    ctx.status = 500;
-    ctx.json({ error: 'Search failed', message: error.message });
+    res.status(500).json({ error: 'Search failed', message: error.message });
   }
 });
 
