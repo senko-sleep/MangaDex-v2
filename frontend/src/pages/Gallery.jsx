@@ -8,35 +8,12 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-interface Image {
-  id: string;
-  page: number;
-  url: string;
-  thumbnail: string;
-  width?: number;
-  height?: number;
-}
-
-interface GalleryData {
-  id: string;
-  title: string;
-  type: string;
-  language: string;
-  tags: string[];
-  artists: string[];
-  series: string[];
-  characters: string[];
-  images: Image[];
-  pageCount: number;
-  publishedAt?: string;
-}
-
-const Gallery: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
-  const [gallery, setGallery] = useState<GalleryData | null>(null);
+const Gallery = () => {
+  const { id } = useParams();
+  const [gallery, setGallery] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
-  const [imageError, setImageError] = useState<{ [key: number]: boolean }>({});
+  const [imageError, setImageError] = useState({});
 
   useEffect(() => {
     if (id) {
