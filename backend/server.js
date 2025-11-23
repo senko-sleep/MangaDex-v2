@@ -110,9 +110,13 @@ app.get('/api/gallery/:id', async (req, res) => {
       thumbnail: `https://tn.hitomi.la/smallbigtn/${file.hash}.jpg`
     }));
 
+    const title = typeof gallery.title === 'object' 
+      ? (gallery.title.display || gallery.title.japanese || 'Untitled')
+      : (gallery.title || 'Untitled');
+
     const response = {
       id: galleryId,
-      title: gallery.title || 'Untitled',
+      title: title,
       type: gallery.type || 'manga',
       language: gallery.language || 'english',
       tags: gallery.tags || [],
