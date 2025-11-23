@@ -8,28 +8,10 @@ import axios from 'axios';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-interface Gallery {
-  id: string;
-  title: string;
-  type: string;
-  thumbnail: string;
-  pageCount: number;
-  tags?: string[];
-  artists?: string[];
-}
-
-interface SearchResponse {
-  galleries: Gallery[];
-  total: number;
-  page: number;
-  limit: number;
-  hasMore: boolean;
-}
-
-const Search: React.FC = () => {
+const Search = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
-  const [galleries, setGalleries] = useState<Gallery[]>([]);
+  const [galleries, setGalleries] = useState([]);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
