@@ -48,9 +48,12 @@ app.get('/api/search', async (req, res) => {
       paginatedIds.map(async (id) => {
         try {
           const gallery = await hitomiAPI.getGallery(id);
+          const title = typeof gallery.title === 'object' 
+            ? (gallery.title.display || gallery.title.japanese || 'Untitled')
+            : (gallery.title || 'Untitled');
           return {
             id: id,
-            title: gallery.title || 'Untitled',
+            title: title,
             type: gallery.type || 'manga',
             language: gallery.language || 'english',
             tags: gallery.tags || [],
