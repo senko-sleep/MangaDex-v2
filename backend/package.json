@@ -1,13 +1,15 @@
 {
-  "name": "backend",
+  "name": "dex-backend",
   "version": "1.0.0",
-  "main": "index.js",
-  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^17.2.3",
-    "fast-snowflake-id": "^2.0.1",
     "miyako": "^0.0.5",
-    "node-hitomi": "^8.1.2"
+    "node-hitomi": "^8.1.2",
+    "fast-snowflake-id": "^2.0.1",
+    "dotenv": "^17.2.3",
+    "cors": "^2.8.5"
   }
 }
