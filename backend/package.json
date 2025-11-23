@@ -6,10 +6,11 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "miyako": "^0.0.5",
-    "node-hitomi": "^8.1.2",
-    "fast-snowflake-id": "^2.0.1",
+    "cors": "^2.8.5",
     "dotenv": "^17.2.3",
-    "cors": "^2.8.5"
+    "express": "^5.1.0",
+    "fast-snowflake-id": "^2.0.1",
+    "miyako": "^0.0.5",
+    "node-hitomi": "^8.1.2"
   }
 }
