@@ -63,16 +63,15 @@ app.get('/api/search', async (req, res) => {
 });
 
 // Get gallery by ID
-app.get('/api/gallery/:id', async (ctx) => {
+app.get('/api/gallery/:id', async (req, res) => {
   try {
-    const galleryId = ctx.params.id;
+    const galleryId = req.params.id;
     
     // Get gallery info from Hitomi
     const gallery = await hitomi.getGallery(galleryId);
     
     if (!gallery) {
-      ctx.status = 404;
-      ctx.json({ error: 'Gallery not found' });
+      res.status(404).json({ error: 'Gallery not found' });
       return;
     }
 
@@ -99,11 +98,10 @@ app.get('/api/gallery/:id', async (ctx) => {
       publishedAt: gallery.date || new Date().toISOString()
     };
 
-    ctx.json(response);
+    res.json(response);
   } catch (error) {
     console.error('Gallery fetch error:', error);
-    ctx.status = 500;
-    ctx.json({ error: 'Failed to fetch gallery', message: error.message });
+    res.status(500).json({ error: 'Failed to fetch gallery', message: error.message });
   }
 });
 
