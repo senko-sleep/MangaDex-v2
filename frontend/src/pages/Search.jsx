@@ -46,7 +46,7 @@ const Search = () => {
 
     try {
       setLoading(true);
-      const response = await axios.get<SearchResponse>(`${API}/search`, {
+      const response = await axios.get(`${API}/search`, {
         params: {
           q: query,
           page: pageNum,
