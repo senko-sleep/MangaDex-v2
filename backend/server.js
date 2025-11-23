@@ -106,11 +106,11 @@ app.get('/api/gallery/:id', async (req, res) => {
 });
 
 // Get trending/popular galleries
-app.get('/api/trending', async (ctx) => {
+app.get('/api/trending', async (req, res) => {
   try {
-    const page = parseInt(ctx.query.page) || 1;
-    const limit = parseInt(ctx.query.limit) || 20;
-    const language = ctx.query.language || 'english';
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 20;
+    const language = req.query.language || 'english';
 
     // Get index data
     const galleries = await hitomi.getIndex({
@@ -130,7 +130,7 @@ app.get('/api/trending', async (ctx) => {
       pageCount: item.files?.length || 0
     }));
 
-    ctx.json({
+    res.json({
       galleries: response,
       page,
       limit,
@@ -138,14 +138,13 @@ app.get('/api/trending', async (ctx) => {
     });
   } catch (error) {
     console.error('Trending fetch error:', error);
-    ctx.status = 500;
-    ctx.json({ error: 'Failed to fetch trending', message: error.message });
+    res.status(500).json({ error: 'Failed to fetch trending', message: error.message });
   }
 });
 
 // Health check
-app.get('/api/health', (ctx) => {
-  ctx.json({ status: 'healthy', timestamp: new Date().toISOString() });
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'healthy', timestamp: new Date().toISOString() });
 });
 
 const PORT = process.env.PORT || 8001;
