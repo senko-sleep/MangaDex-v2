@@ -1,10 +1,10 @@
-const { createApp } = require('miyako');
+const { Server } = require('miyako');
 const Hitomi = require('node-hitomi');
 const { generateSnowflakeId } = require('fast-snowflake-id');
 const cors = require('cors');
 require('dotenv').config();
 
-const app = createApp();
+const app = new Server();
 const hitomi = new Hitomi();
 
 // Enable CORS
@@ -13,27 +13,9 @@ app.use(cors({
   credentials: true
 }));
 
-// Parse JSON bodies
-app.use((ctx, next) => {
-  if (ctx.req.headers['content-type'] === 'application/json') {
-    let body = '';
-    ctx.req.on('data', chunk => body += chunk);
-    ctx.req.on('end', () => {
-      try {
-        ctx.body = JSON.parse(body);
-      } catch (e) {
-        ctx.body = {};
-      }
-      next();
-    });
-  } else {
-    next();
-  }
-});
-
 // Root endpoint
-app.get('/api', (ctx) => {
-  ctx.json({ message: 'DEX API Server' });
+app.get('/api', (req, res) => {
+  res.json({ message: 'DEX API Server' });
 });
 
 // Search galleries
