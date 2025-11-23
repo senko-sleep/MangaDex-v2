@@ -40,7 +40,7 @@ const Gallery = () => {
     }
   };
 
-  const handleImageError = (page: number) => {
+  const handleImageError = (page) => {
     setImageError(prev => ({ ...prev, [page]: true }));
   };
 
